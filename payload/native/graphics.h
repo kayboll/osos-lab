@@ -52,6 +52,12 @@ static inline uint32_t osos_view_id(const void *view)
     return *(const uint32_t *)((const unsigned char *)view + 0x4c);
 }
 
+/* Bitmap cache: resource id of the cached image. */
+static inline uint32_t osos_bitmap_cache_id(const void *cache)
+{
+    return *(const uint32_t *)((const unsigned char *)cache + 4);
+}
+
 /* Drawing colors are byte-order RGBA; COLR resource words are 0x00RRGGBB. */
 static inline void osos_surface_fill_rect(void *surface, const void *rect,
                                           const unsigned char *color, uint32_t mode,

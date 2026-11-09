@@ -430,5 +430,41 @@
     "type": "BMap",
     "id": "0x0DAD0129",
     "file": "cover-flow-proxy-itunes-u.png"
+  },
+  {
+    "name": "OptionBar_NowPlaying_Well_LeftCap_Image",
+    "type": "BMap",
+    "id": "0x0DAD018D",
+    "file": "option-bar-well-left-cap.png"
+  },
+  {
+    "name": "OptionBar_NowPlaying_Well_Center_Image",
+    "type": "BMap",
+    "id": "0x0DAD018E",
+    "file": "option-bar-well-center.png"
+  },
+  {
+    "name": "OptionBar_NowPlaying_Well_RightCap_Image",
+    "type": "BMap",
+    "id": "0x0DAD018F",
+    "file": "option-bar-well-right-cap.png"
+  },
+  {
+    "name": "OptionBar_NowPlaying_Thumb_LeftCap_Image",
+    "type": "BMap",
+    "id": "0x0DAD0190",
+    "file": "option-bar-thumb-left-cap.png"
+  },
+  {
+    "name": "OptionBar_NowPlaying_Thumb_Center_Image",
+    "type": "BMap",
+    "id": "0x0DAD0191",
+    "file": "option-bar-thumb-center.png"
+  },
+  {
+    "name": "OptionBar_NowPlaying_Thumb_RightCap_Image",
+    "type": "BMap",
+    "id": "0x0DAD0192",
+    "file": "option-bar-thumb-right-cap.png"
   }
 ]
