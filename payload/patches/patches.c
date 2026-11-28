@@ -225,3 +225,14 @@ PATCH_JUMP(OSOS_PLAYER_HANDLE_PREVIOUS, 0xe92d4010, 0xeb022beb, cfw_up_next_prev
 PATCH_JUMP(OSOS_NAVIGATOR_POP_TOP, 0xe92d4070, 0xe1a05000, cfw_up_next_pop_top);
 PATCH_POINTER(OSOS_LIBRARY_READ_SONG_ITEM_SLOT, OSOS_LIBRARY_READ_SONG_ITEM,
               cfw_up_next_song_item);
+
+/* MP4 audio edit lists: the sample time (+0x90) is 64-bit, but these compares
+ * sign-extend its low word. Past 2^31 units (13:31:36 at 44.1 kHz) samples
+ * fall outside the edit and the track ends. Load the real high word instead
+ * (r2 already points past the time). */
+/* asr r1, r0, #31 -> ldr r1, [r2, #-0x1c] */
+PATCH_WORD(OSOS_MP4_AUDIO_EDIT_ADVANCE_WORD, 0xe1a01fc0, 0xe512101c);
+/* asr r1, r0, #31 -> ldr r1, [r2, #-0x14] */
+PATCH_WORD(OSOS_MP4_AUDIO_EDIT_START_WORD, 0xe1a01fc0, 0xe5121014);
+/* asr r1, r0, #31 -> ldr r1, [r2, #-0x1c] */
+PATCH_WORD(OSOS_MP4_AUDIO_EDIT_END_WORD, 0xe1a01fc0, 0xe512101c);
