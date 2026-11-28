@@ -62,6 +62,7 @@ class PayloadTests(unittest.TestCase):
                     root / "payload/play_next.ui",
                     root / "payload/up_next.ui",
                     root / "payload/rvx/screen.ui",
+                    root / "payload/sleep_timer.ui",
                 ],
                 directory,
                 "test",

@@ -66,6 +66,8 @@ RepriseOS package and builds a companion using that iPod's identity.
 - Apple's EU Volume Limit setting on every European iPod, with full volume
   and no volume warning when it is Off.
 - File Info from song, podcast, iTunes U, audiobook, movie, TV episode, video playlist and Now Playing context menus.
+- Sleep Timer in the Now Playing context menu and, for audiobooks, on the Now Playing
+  center-button selector: both are shortcuts to the stock sleep timer.
 - Album Artists browsing with Artist fallback and configurable menu visibility.
 - Clicker output options (Off, Speaker, Headphones, Both) in Settings.
 - Dark Mode, with an On/Off toggle in Settings.
@@ -82,6 +84,13 @@ included, get Apple's **Settings → Volume Limit** screen with **EU Volume Limi
 On limits headphone volume to the EU level. Off allows full volume without Apple's
 high-volume warning, the reduction to the EU level at startup or the automatic
 reduction after long listening.
+
+**Sleep Timer** shortcuts in Now Playing only drive the stock timer. Hold the center
+button and choose Sleep Timer to open the stock Extras → Alarms → Sleep Timer list
+over Now Playing; Menu returns to it. For audiobooks, which have no shuffle
+selector, pressing the center button past Rating shows Off, 30 min and 60 min
+instead. Both use the same timer, with the same choices and state, as Extras →
+Alarms → Sleep Timer.
 
 **Album Artists** groups tracks by their Album Artist tag, using Artist when that
 field is empty. Show or hide the entry through Settings → Main Menu and Settings →
