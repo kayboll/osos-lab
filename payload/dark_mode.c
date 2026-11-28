@@ -211,6 +211,38 @@ PATCH_ARM uint32_t cfw_dark_mode_reflection_blend(uint32_t pixel, uint32_t backg
     return osos_rgb565_blend(pixel, background, weight);
 }
 
+/*
+ * Now Playing option bar labels (shuffle and audiobook selector). The theme
+ * redraws the bar's well and thumb dark; the widget still draws its labels in
+ * its normal and selected colors (dark gray, dark blue) through the graphics
+ * context at +0xd8. Only a bar drawn from the Now Playing images gets light
+ * labels, white on the selected thumb.
+ */
+enum {
+    OPTION_BAR_CONTEXT = 0xd8,
+    OPTION_BAR_WELL_CACHE = 0x1b4,
+    OPTION_BAR_SELECTED_COLOR = 0x1d0,
+    OPTION_BAR_TEXT_LIGHT = 0xd8,
+    IMG_OPTION_BAR_FIRST = 0x0dad018d, /* OptionBar_NowPlaying_Well_LeftCap_Image */
+    IMG_OPTION_BAR_LAST = 0x0dad0192,  /* OptionBar_NowPlaying_Thumb_RightCap_Image */
+};
+
+PATCH_ARM void cfw_dark_mode_option_bar_color(void *context, const unsigned char *color)
+{
+    unsigned char mapped[4];
+    unsigned char *bar = (unsigned char *)context - OPTION_BAR_CONTEXT;
+    void *well = *(void **)(bar + OPTION_BAR_WELL_CACHE);
+    if (cfw_dark_mode_enabled() && well &&
+        osos_bitmap_cache_id(well) >= IMG_OPTION_BAR_FIRST &&
+        osos_bitmap_cache_id(well) <= IMG_OPTION_BAR_LAST) {
+        mapped[0] = mapped[1] = mapped[2] =
+            color == bar + OPTION_BAR_SELECTED_COLOR ? 0xff : OPTION_BAR_TEXT_LIGHT;
+        mapped[3] = color[3];
+        color = mapped;
+    }
+    osos_graphics_set_color(context, color);
+}
+
 PATCH_ARM void cfw_dark_mode_text_color(void *context, const unsigned char *color,
                                         const void *view)
 {
